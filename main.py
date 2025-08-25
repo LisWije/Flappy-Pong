@@ -26,10 +26,13 @@ while running:
         right_paddle.y -=6
     if pygame.key.get_pressed()[pygame.K_DOWN]:
         right_paddle.y +=6
-        
+    
+    if ball.colliderect(left_paddle) or ball.colliderect(right_paddle):
+        ball_speed_x *= -1
+        ball_speed_y *= 1
 
     if ball.x + ball.width > screen.get_width() or ball.x < 0:
-        ball_speed_x *= -1
+        running = False
     if ball.y + ball.height > screen.get_height() or ball.y < 0:
         ball_speed_y *= -1
 
