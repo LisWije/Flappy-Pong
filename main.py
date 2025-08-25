@@ -7,6 +7,9 @@ left_paddle = pygame.Rect(10,250,10,120)
 right_paddle = pygame.Rect(780,250,10,120)
 ball = pygame.Rect(400,300,20,20)
 
+ball_speed_x = 5
+ball_speed_y = 5
+
 running = True
 while running:
     for event in pygame.event.get():
@@ -16,13 +19,22 @@ while running:
     if pygame.key.get_pressed()[pygame.K_ESCAPE]:
         running = False
     if pygame.key.get_pressed()[pygame.K_w]:
-        left_paddle.y -=5
+        left_paddle.y -=6
     if pygame.key.get_pressed()[pygame.K_s]:
-        left_paddle.y +=5
+        left_paddle.y +=6
     if pygame.key.get_pressed()[pygame.K_UP]:
-        right_paddle.y -=5
+        right_paddle.y -=6
     if pygame.key.get_pressed()[pygame.K_DOWN]:
-        right_paddle.y +=5
+        right_paddle.y +=6
+        
+
+    if ball.x + ball.width > screen.get_width() or ball.x < 0:
+        ball_speed_x *= -1
+    if ball.y + ball.height > screen.get_height() or ball.y < 0:
+        ball_speed_y *= -1
+
+    ball.x += ball_speed_x
+    ball.y += ball_speed_y
 
     screen.fill((130, 209, 199))
     pygame.draw.rect(screen, (255, 255, 255), left_paddle)
