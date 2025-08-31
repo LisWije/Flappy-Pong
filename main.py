@@ -37,6 +37,26 @@ while running:
     if ball.y + ball.height > screen.get_height() or ball.y < 0:
         ball_speed_y *= -1
 
+        if left_paddle.left < 0:
+            left_paddle.left = 0
+    if right_paddle.right > 800:
+        right_paddle.right = 800
+    if left_paddle.top < 0:
+        left_paddle.top = 0
+    if left_paddle.bottom > 600:
+        left_paddle.bottom = 600
+
+        if right_paddle.left < 0:
+            right_paddle.left = 0
+    if right_paddle.right > 800:
+        right_paddle.right = 800
+    if left_paddle.top < 0:
+        left_paddle.top = 0
+    if left_paddle.bottom > 600:
+        left_paddle.bottom = 600
+
+ 
+
     ball.x += ball_speed_x
     ball.y += ball_speed_y
 
