@@ -3,7 +3,7 @@ import sys
 
 pygame.init()
 screen = pygame.display.set_mode((800,600))
-pygame.display.set_caption("Ping Pong 2 Player")
+pygame.display.set_caption("Flappy Pong 2 Player")
 left_paddle = pygame.Rect(10,250,10,120)
 right_paddle = pygame.Rect(780,250,10,120)
 ball = pygame.Rect(400,300,20,20)
