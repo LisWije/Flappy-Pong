@@ -1,55 +1,57 @@
 import pygame
 import sys
-
+#©LISATH WIJEKOON 2024 ALL RIGHTS RESERVED
 pygame.init()
 screen = pygame.display.set_mode((800,600))
 pygame.display.set_caption("Flappy Pong 2 Player")
 left_paddle = pygame.Rect(10,250,10,120)
 right_paddle = pygame.Rect(780,250,10,120)
 ball = pygame.Rect(400,300,20,20)
-
+#©LISATH WIJEKOON 2024 ALL RIGHTS RESERVED
 ball_speed_x = 5
 ball_speed_y = 5
-
-# Paddle jump variables
+#©LISATH WIJEKOON 2024 ALL RIGHTS RESERVED
+#©LISATH WIJEKOON 2024 ALL RIGHTS RESERVED
+#©LISATH WIJEKOON 2024 ALL RIGHTS RESERVED
 left_y_velocity = 0
 right_y_velocity = 0
 GRAVITY = 1
 JUMP_STRENGTH = 10.5
 left_on_ground = True
 right_on_ground = True
-
+#©LISATH WIJEKOON 2024 ALL RIGHTS RESERVED
+#©LISATH WIJEKOON 2024 ALL RIGHTS RESERVED
 running = True
 while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
-
+#©LISATH WIJEKOON 2024 ALL RIGHTS RESERVED
     keys = pygame.key.get_pressed()
     if keys[pygame.K_ESCAPE]:
         running = False
-
-    # Left paddle jump
+#©LISATH WIJEKOON 2024 ALL RIGHTS RESERVED
+#©LISATH WIJEKOON 2024 ALL RIGHTS RESERVED
     if keys[pygame.K_w]:
         left_y_velocity = -JUMP_STRENGTH
-
-    # Right paddle flap (jump anytime)
+#©LISATH WIJEKOON 2024 ALL RIGHTS RESERVED
+#©LISATH WIJEKOON 2024 ALL RIGHTS RESERVED
     if keys[pygame.K_UP]:
         right_y_velocity = -JUMP_STRENGTH
-
-    # Regular movement
+#©LISATH WIJEKOON 2024 ALL RIGHTS RESERVED
+#©LISATH WIJEKOON 2024 ALL RIGHTS RESERVED
     if keys[pygame.K_s]:
         left_paddle.y +=6
     if keys[pygame.K_DOWN]:
         right_paddle.y +=6
-
-    # Apply gravity and update paddles
+#©LISATH WIJEKOON 2024 ALL RIGHTS RESERVED
+#©LISATH WIJEKOON 2024 ALL RIGHTS RESERVED
     left_paddle.y += left_y_velocity
     left_y_velocity += GRAVITY
     right_paddle.y += right_y_velocity
     right_y_velocity += GRAVITY
-
-    # Check if paddles are on the ground
+#©LISATH WIJEKOON 2024 ALL RIGHTS RESERVED
+#©LISATH WIJEKOON 2024 ALL RIGHTS RESERVED
     if left_paddle.bottom >= 600:
         left_paddle.bottom = 600
         left_y_velocity = 0
@@ -58,26 +60,26 @@ while running:
         right_paddle.bottom = 600
         right_y_velocity = 0
         right_on_ground = True
-
-    # Prevent paddles from going above the screen
+#©LISATH WIJEKOON 2024 ALL RIGHTS RESERVED
+#©LISATH WIJEKOON 2024 ALL RIGHTS RESERVED
     if left_paddle.top < 0:
         left_paddle.top = 0
         left_y_velocity = 0
     if right_paddle.top < 0:
         right_paddle.top = 0
         right_y_velocity = 0
-
-    # Ball collision with paddles
+#©LISATH WIJEKOON 2024 ALL RIGHTS RESERVED
+#©LISATH WIJEKOON 2024 ALL RIGHTS RESERVED
     if ball.colliderect(left_paddle) or ball.colliderect(right_paddle):
         ball_speed_x *= -1
     if ball.x + ball.width > screen.get_width() or ball.x < 0:
         running = False
     if ball.y + ball.height > screen.get_height() or ball.y < 0:
         ball_speed_y *= -1
-
+#©LISATH WIJEKOON 2024 ALL RIGHTS RESERVED
     ball.x += ball_speed_x
     ball.y += ball_speed_y
-
+#©LISATH WIJEKOON 2024 ALL RIGHTS RESERVED
     screen.fill((130, 209, 199))
     pygame.draw.rect(screen, (255, 255, 255), left_paddle)
     pygame.draw.rect(screen, (255, 255, 255), right_paddle)
