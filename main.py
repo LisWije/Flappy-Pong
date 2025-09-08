@@ -11,51 +11,69 @@ ball = pygame.Rect(400,300,20,20)
 ball_speed_x = 5
 ball_speed_y = 5
 
+# Paddle jump variables
+left_y_velocity = 0
+right_y_velocity = 0
+GRAVITY = 1
+JUMP_STRENGTH = 10.5
+left_on_ground = True
+right_on_ground = True
+
 running = True
 while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
 
-    if pygame.key.get_pressed()[pygame.K_ESCAPE]:
+    keys = pygame.key.get_pressed()
+    if keys[pygame.K_ESCAPE]:
         running = False
-    if pygame.key.get_pressed()[pygame.K_w]:
-        left_paddle.y -=6
-    if pygame.key.get_pressed()[pygame.K_s]:
+
+    # Left paddle jump
+    if keys[pygame.K_w]:
+        left_y_velocity = -JUMP_STRENGTH
+
+    # Right paddle flap (jump anytime)
+    if keys[pygame.K_UP]:
+        right_y_velocity = -JUMP_STRENGTH
+
+    # Regular movement
+    if keys[pygame.K_s]:
         left_paddle.y +=6
-    if pygame.key.get_pressed()[pygame.K_UP]:
-        right_paddle.y -=6
-    if pygame.key.get_pressed()[pygame.K_DOWN]:
+    if keys[pygame.K_DOWN]:
         right_paddle.y +=6
-    
+
+    # Apply gravity and update paddles
+    left_paddle.y += left_y_velocity
+    left_y_velocity += GRAVITY
+    right_paddle.y += right_y_velocity
+    right_y_velocity += GRAVITY
+
+    # Check if paddles are on the ground
+    if left_paddle.bottom >= 600:
+        left_paddle.bottom = 600
+        left_y_velocity = 0
+        left_on_ground = True
+    if right_paddle.bottom >= 600:
+        right_paddle.bottom = 600
+        right_y_velocity = 0
+        right_on_ground = True
+
+    # Prevent paddles from going above the screen
+    if left_paddle.top < 0:
+        left_paddle.top = 0
+        left_y_velocity = 0
+    if right_paddle.top < 0:
+        right_paddle.top = 0
+        right_y_velocity = 0
+
+    # Ball collision with paddles
     if ball.colliderect(left_paddle) or ball.colliderect(right_paddle):
         ball_speed_x *= -1
-        ball_speed_y *= 1
-
     if ball.x + ball.width > screen.get_width() or ball.x < 0:
         running = False
     if ball.y + ball.height > screen.get_height() or ball.y < 0:
         ball_speed_y *= -1
-
-        if left_paddle.left < 0:
-            left_paddle.left = 0
-    if right_paddle.right > 800:
-        right_paddle.right = 800
-    if left_paddle.top < 0:
-        left_paddle.top = 0
-    if left_paddle.bottom > 600:
-        left_paddle.bottom = 600
-
-        if right_paddle.left < 0:
-            right_paddle.left = 0
-    if right_paddle.right > 800:
-        right_paddle.right = 800
-    if left_paddle.top < 0:
-        left_paddle.top = 0
-    if left_paddle.bottom > 600:
-        left_paddle.bottom = 600
-
- 
 
     ball.x += ball_speed_x
     ball.y += ball_speed_y
