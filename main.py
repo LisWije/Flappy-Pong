@@ -3,14 +3,15 @@ import sys
 #©LISATH WIJEKOON 2025 ALL RIGHTS RESERVED
 print("Game started!")  # This should print once when you run the game
 pygame.init()
+pygame.font.init()
 last_touch = 'none'
 screen = pygame.display.set_mode((800,600))
 pygame.display.set_caption("Flappy Pong 2 Player")
+
 left_paddle = pygame.Rect(10,250,10,120)
 right_paddle = pygame.Rect(780,250,10,120)
 ball = pygame.Rect(400,300,20,20)
-font = pygame.font.Font('Arial',30)
-text_surface = font.render(last_touch, True, (255, 255, 255))
+
 #©LISATH WIJEKOON 2025 ALL RIGHTS RESERVED
 ball_speed_x = 5
 ball_speed_y = 5
@@ -85,7 +86,7 @@ while running:
     if ball.y + ball.height > screen.get_height() or ball.y < 0:
         ball_speed_y *= -1
 
-    text_surface = font.render(last_touch, True, (255, 255, 255))
+
  #©LISATH WIJEKOON 2025 ALL RIGHTS RESERVED
     ball.x += ball_speed_x
     ball.y += ball_speed_y
@@ -101,7 +102,7 @@ while running:
     pygame.draw.rect(screen, (255, 255, 255), right_paddle)
     pygame.draw.ellipse(screen, (255, 255, 255), ball)
     print(last_touch)
-    screen.blit(text_surface, (0, 0))
+
     pygame.display.flip()
 #©LISATH WIJEKOON 2025 ALL RIGHTS RESERVED
 #©LISATH WIJEKOON 2025 ALL RIGHTS RESERVED
