@@ -4,10 +4,13 @@ import sys
 print("Game started!")  # This should print once when you run the game
 pygame.init()
 pygame.font.init()
+font_path = "Users/lisathwijekoon/Library/CloudStorage/OneDrive-education.wa.edu.au/High School/Year 7/Math/Python Projects/Flappy Pong/arial.ttf"
+font_size = 30
+my_font = pygame.font.Font(font_path, font_size)
 last_touch = 'none'
 screen = pygame.display.set_mode((800,600))
 pygame.display.set_caption("Flappy Pong 2 Player")
-
+text = pygame.font.Font("Arial", 30)
 left_paddle = pygame.Rect(10,250,10,120)
 right_paddle = pygame.Rect(780,250,10,120)
 ball = pygame.Rect(400,300,20,20)
@@ -101,6 +104,8 @@ while running:
     pygame.draw.rect(screen, (255, 255, 255), left_paddle)
     pygame.draw.rect(screen, (255, 255, 255), right_paddle)
     pygame.draw.ellipse(screen, (255, 255, 255), ball)
+    text_surface = my_font.render(last_touch, True, (255, 255, 255)) # Text, Anti-aliasing, Color
+    screen.blit(text_surface, (10, 10))
     print(last_touch)
 
     pygame.display.flip()
