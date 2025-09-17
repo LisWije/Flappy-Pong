@@ -6,14 +6,17 @@ pygame.init()
 pygame.font.init()
 font_path = "Users/lisathwijekoon/Library/CloudStorage/OneDrive-education.wa.edu.au/High School/Year 7/Math/Python Projects/Flappy Pong/arial.ttf"
 font_size = 30
-my_font = pygame.font.Font(font_path, font_size)
+my_font = pygame.font.Font("arial.ttf", font_size)
 last_touch = 'none'
 screen = pygame.display.set_mode((800,600))
 pygame.display.set_caption("Flappy Pong 2 Player")
-text = pygame.font.Font("Arial", 30)
+text = pygame.font.Font(None, 30)
 left_paddle = pygame.Rect(10,250,10,120)
 right_paddle = pygame.Rect(780,250,10,120)
 ball = pygame.Rect(400,300,20,20)
+
+left_score = 0
+right_score = 0
 
 #©LISATH WIJEKOON 2025 ALL RIGHTS RESERVED
 ball_speed_x = 5
@@ -81,11 +84,37 @@ while running:
     if ball.colliderect(left_paddle):
         ball_speed_x *= -1
         last_touch = 'left'
+        ball_speed_x += 0.1
+        ball_speed_y += 0.1       
     elif ball.colliderect(right_paddle):
         ball_speed_x *= -1
         last_touch = 'right'
+        ball_speed_x += 0.1
+        ball_speed_y += 0.1
+        
     if ball.x + ball.width > screen.get_width() or ball.x < 0:
-        running = False
+        if last_touch == 'left':
+            left_score = left_score + 1
+            ball.x, ball.y = 400, 300
+            last_touch = 'none'
+            ball_speed_x *= -1
+            ball_speed_y *= -1
+            ball_speed_x = 5
+            ball_speed_y = 5
+        if last_touch == 'right':
+            right_score = right_score + 1
+            ball.x, ball.y = 400, 300
+            last_touch = 'none'
+            ball_speed_x *= -1
+            ball_speed_y *= -1
+            ball_speed_x = 5
+            ball_speed_y = 5
+        if last_touch == 'none':
+            ball.x, ball.y = 400, 300
+            ball_speed_x *= -1
+            ball_speed_y *= -1
+            ball_speed_x = 5
+            ball_speed_y = 5
     if ball.y + ball.height > screen.get_height() or ball.y < 0:
         ball_speed_y *= -1
 
@@ -96,7 +125,6 @@ while running:
  #©LISATH WIJEKOON 2025 ALL RIGHTS RESERVED
  #©LISATH WIJEKOON 2025 ALL RIGHTS RESERVED
 
-    
 
 #©LISATH WIJEKOON 2025 ALL RIGHTS RESERVED
 #©LISATH WIJEKOON 2025 ALL RIGHTS RESERVED
@@ -105,9 +133,11 @@ while running:
     pygame.draw.rect(screen, (255, 255, 255), right_paddle)
     pygame.draw.ellipse(screen, (255, 255, 255), ball)
     text_surface = my_font.render(last_touch, True, (255, 255, 255)) # Text, Anti-aliasing, Color
+    text_surface2 = my_font.render(f"left: {(str(left_score))}", True, (255, 255, 255)) # Text, Anti-aliasing, Color
+    text_surface3 = my_font.render(f"right: {(str(right_score))}", True, (255, 255, 255)) # Text, Anti-aliasing, Color
     screen.blit(text_surface, (10, 10))
-    print(last_touch)
-
+    screen.blit(text_surface2, (10, 50))
+    screen.blit(text_surface3, (10, 90))
     pygame.display.flip()
 #©LISATH WIJEKOON 2025 ALL RIGHTS RESERVED
 #©LISATH WIJEKOON 2025 ALL RIGHTS RESERVED
