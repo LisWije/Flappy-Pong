@@ -14,7 +14,7 @@ text = pygame.font.Font(None, 30)
 left_paddle = pygame.Rect(10,250,10,120)
 right_paddle = pygame.Rect(780,250,10,120)
 ball = pygame.Rect(400,300,20,20)
-
+clock = pygame.time.Clock()
 left_score = 0
 right_score = 0
 
@@ -34,6 +34,7 @@ right_on_ground = True
 #©LISATH WIJEKOON 2025 ALL RIGHTS RESERVED
 running = True
 while running:
+    dt = clock.tick(60)
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
