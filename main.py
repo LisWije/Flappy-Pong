@@ -1,7 +1,7 @@
 import pygame
 import sys
 #©LISATH WIJEKOON 2025 ALL RIGHTS RESERVED
-print("Game started!")  # This should print once when you run the game
+print("Game started!")
 pygame.init()
 pygame.font.init()
 font_path = "Users/lisathwijekoon/Library/CloudStorage/OneDrive-education.wa.edu.au/High School/Year 7/Math/Python Projects/Flappy Pong/arial.ttf"
@@ -17,7 +17,7 @@ ball = pygame.Rect(400,300,20,20)
 clock = pygame.time.Clock()
 left_score = 0
 right_score = 0
-
+#©LISATH WIJEKOON 2025 ALL RIGHTS RESERVED
 #©LISATH WIJEKOON 2025 ALL RIGHTS RESERVED
 ball_speed_x = 5
 ball_speed_y = 5
@@ -92,7 +92,7 @@ while running:
         last_touch = 'right'
         ball_speed_x += 0.1
         ball_speed_y += 0.1
-        
+#©LISATH WIJEKOON 2025 ALL RIGHTS RESERVED     
     if ball.x + ball.width > screen.get_width() or ball.x < 0:
         if last_touch == 'left':
             left_score = left_score + 1
@@ -118,15 +118,15 @@ while running:
             ball_speed_y = 5
     if ball.y + ball.height > screen.get_height() or ball.y < 0:
         ball_speed_y *= -1
-
-
+#©LISATH WIJEKOON 2025 ALL RIGHTS RESERVED
+#©LISATH WIJEKOON 2025 ALL RIGHTS RESERVED
  #©LISATH WIJEKOON 2025 ALL RIGHTS RESERVED
     ball.x += ball_speed_x
     ball.y += ball_speed_y
  #©LISATH WIJEKOON 2025 ALL RIGHTS RESERVED
  #©LISATH WIJEKOON 2025 ALL RIGHTS RESERVED
-
-
+#©LISATH WIJEKOON 2025 ALL RIGHTS RESERVED
+#©LISATH WIJEKOON 2025 ALL RIGHTS RESERVED
 #©LISATH WIJEKOON 2025 ALL RIGHTS RESERVED
 #©LISATH WIJEKOON 2025 ALL RIGHTS RESERVED
     screen.fill((130, 209, 199))
