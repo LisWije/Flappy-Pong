@@ -6,7 +6,7 @@ pygame.init()
 pygame.font.init()
 font_path = "Users/lisathwijekoon/Library/CloudStorage/OneDrive-education.wa.edu.au/High School/Year 7/Math/Python Projects/Flappy Pong/arial.ttf"
 font_size = 30
-my_font = pygame.font.Font("arial.ttf", font_size)
+my_font = pygame.font.Font(None, font_size)
 last_touch = 'none'
 screen = pygame.display.set_mode((800,600))
 pygame.display.set_caption("Flappy Pong 2 Player")
@@ -133,12 +133,11 @@ while running:
     pygame.draw.rect(screen, (255, 255, 255), left_paddle)
     pygame.draw.rect(screen, (255, 255, 255), right_paddle)
     pygame.draw.ellipse(screen, (255, 255, 255), ball)
-    text_surface = my_font.render(last_touch, True, (255, 255, 255)) # Text, Anti-aliasing, Color
     text_surface2 = my_font.render(f"left: {(str(left_score))}", True, (255, 255, 255)) # Text, Anti-aliasing, Color
-    text_surface3 = my_font.render(f"right: {(str(right_score))}", True, (255, 255, 255)) # Text, Anti-aliasing, Color
-    screen.blit(text_surface, (10, 10))
-    screen.blit(text_surface2, (10, 50))
-    screen.blit(text_surface3, (10, 90))
+    text_surface3 = my_font.render(f"right: {(str(right_score))}", True, (255, 255, 255)) # Text, Anti-aliasing, Color2
+    screen.blit(text_surface2, (10, 30
+                                ))
+    screen.blit(text_surface3, (10, 50))
     pygame.display.flip()
 #©LISATH WIJEKOON 2025 ALL RIGHTS RESERVED
 #©LISATH WIJEKOON 2025 ALL RIGHTS RESERVED
